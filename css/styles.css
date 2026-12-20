@@ -1,0 +1,42 @@
+body {
+  margin: 0;
+  padding: 24px;
+}
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  max-width: 1128px;
+  margin: 0 auto;
+  padding: 0;
+  gap: 24px;
+  list-style: none;
+}
+.gallery-link {
+  display: block;
+  cursor: zoom-in;
+}
+.gallery-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 5;
+  object-fit: cover;
+  transition: transform 250ms ease;
+}
+.gallery-link:hover .gallery-image,
+.gallery-link:focus-visible .gallery-image {
+  transform: scale(1.04);
+}
+.basicLightbox {
+  background: rgba(46, 47, 66, 0.8);
+}
+.basicLightbox--img .basicLightbox__placeholder > img:first-child:last-child {
+  max-width: min(95%, 1112px);
+}
+body:has(.basicLightbox) {
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery-image {
+    transition: none;
+  }
+}
